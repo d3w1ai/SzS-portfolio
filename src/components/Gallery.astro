@@ -1,0 +1,183 @@
+---
+// Photo gallery: responsive grid + minimal lightbox (native <dialog>).
+// Photos are defined in /site.config.mjs → gallery.
+import site from "../../site.config.mjs";
+---
+
+<section class="section" id="galeria" aria-label="Galeria zdjęć">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">01 — Galeria</span>
+      <h2>Zdjęcia</h2>
+    </div>
+
+    <div class="gallery-grid">
+      {
+        site.gallery.map((photo, index) => (
+          <button
+            type="button"
+            class:list={["gallery-item", "reveal", photo.ratio]}
+            data-index={index}
+            aria-label={`Powiększ: ${photo.alt}`}
+          >
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<dialog class="lightbox" aria-label="Podgląd zdjęcia">
+  <button type="button" class="lightbox-close" aria-label="Zamknij podgląd">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" aria-label="Poprzednie zdjęcie">‹</button>
+  <img class="lightbox-img" src="" alt="" />
+  <button type="button" class="lightbox-nav lightbox-next" aria-label="Następne zdjęcie">›</button>
+</dialog>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery-item {
+    all: unset;
+    cursor: zoom-in;
+    display: block;
+    overflow: hidden;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+  }
+
+  .gallery-item.portrait {
+    aspect-ratio: 2 / 3;
+  }
+
+  .gallery-item.landscape {
+    aspect-ratio: 3 / 2;
+    grid-column: span 2;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.4s ease, transform 0.4s ease;
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    filter: grayscale(0);
+    transform: scale(1.03);
+  }
+
+  /* ---- Lightbox ---- */
+  .lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(8, 8, 9, 0.94);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox-img {
+    max-width: min(92vw, 70rem);
+    max-height: 86vh;
+    object-fit: contain;
+    border: 1px solid var(--line);
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    all: unset;
+    cursor: pointer;
+    position: fixed;
+    color: var(--ink);
+    font-size: 2.2rem;
+    line-height: 1;
+    padding: 0.6rem 1rem;
+    transition: color 0.2s ease;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-nav:hover,
+  .lightbox-close:focus-visible,
+  .lightbox-nav:focus-visible {
+    color: var(--accent);
+  }
+
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.9rem;
+  }
+
+  .lightbox-prev {
+    left: 0.4rem;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .lightbox-next {
+    right: 0.4rem;
+    top: 50%;
+    translate: 0 -50%;
+  }
+</style>
+
+<script>
+  // Minimal lightbox built on the native <dialog> element.
+  // Esc closes it for free; arrow keys and buttons navigate.
+  const dialog = document.querySelector<HTMLDialogElement>(".lightbox");
+  const img = dialog?.querySelector<HTMLImageElement>(".lightbox-img");
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>(".gallery-item"));
+  let current = 0;
+
+  function show(index: number) {
+    if (!dialog || !img) return;
+    current = (index + items.length) % items.length;
+    const source = items[current].querySelector("img");
+    if (!source) return;
+    img.src = source.src;
+    img.alt = source.alt;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  items.forEach((item, index) => {
+    item.addEventListener("click", () => show(index));
+  });
+
+  dialog?.querySelector(".lightbox-close")?.addEventListener("click", () => dialog.close());
+  dialog?.querySelector(".lightbox-prev")?.addEventListener("click", () => show(current - 1));
+  dialog?.querySelector(".lightbox-next")?.addEventListener("click", () => show(current + 1));
+
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+
+  // Click on the dark backdrop (outside the image) closes the lightbox.
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

@@ -1,0 +1,112 @@
+---
+// Contact section — the conversion point of the whole site.
+// E-mail and Instagram are defined in /site.config.mjs.
+import site from "../../site.config.mjs";
+---
+
+<section class="section contact" id="kontakt" aria-label="Kontakt">
+  <div class="container contact-inner">
+    <div class="reveal">
+      <span class="section-kicker">05 — Kontakt</span>
+      <h2>Zapraszam do kontaktu</h2>
+      <p class="contact-note">{site.contactNote}</p>
+
+      <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+
+      <div class="contact-actions">
+        <a class="btn" href={`mailto:${site.email}`}>Napisz wiadomość</a>
+        <a
+          class="contact-instagram"
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Instagram {site.instagramHandle}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© {new Date().getFullYear()} {site.name}. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    padding-bottom: 0;
+  }
+
+  .contact-inner {
+    max-width: 52rem;
+    text-align: center;
+    padding-block: clamp(2rem, 6vh, 4rem);
+  }
+
+  .contact-note {
+    color: var(--ink-muted);
+    max-width: 34rem;
+    margin: 1.5rem auto 2.5rem;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-faint);
+    padding-bottom: 0.15em;
+    margin-bottom: 2.75rem;
+    transition: border-color 0.25s ease, color 0.25s ease;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-email:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .contact-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+
+  .contact-instagram:hover {
+    color: var(--accent);
+  }
+
+  .site-footer {
+    margin-top: clamp(3rem, 8vh, 5rem);
+    border-top: 1px solid var(--line);
+    padding-block: 1.75rem;
+    text-align: center;
+  }
+
+  .site-footer p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+</style>

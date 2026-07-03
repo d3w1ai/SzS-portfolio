@@ -1,0 +1,181 @@
+/* ============================================================================
+   GLOBAL STYLES — dark, cinematic, editorial
+   Content lives in /site.config.mjs — you should not need to edit this file
+   to update text, photos or videos.
+   ========================================================================== */
+
+:root {
+  /* Monochrome palette */
+  --bg: #0c0c0d;
+  --bg-raised: #141416;
+  --ink: #e9e7e2;
+  --ink-muted: #9b9891;
+  --ink-faint: #55534e;
+  --line: #2a2a2c;
+
+  /* Reserved accent color. The whole site is monochrome by design;
+     change this ONE variable to introduce an accent (links, button
+     hover, award callout rule) everywhere at once. */
+  --accent: #e9e7e2;
+
+  --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --content-width: 72rem;
+  --pad-x: clamp(1.25rem, 5vw, 3rem);
+  --section-gap: clamp(5rem, 12vh, 9rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Typography ---------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+}
+
+p {
+  margin: 0 0 1.2em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--ink-faint);
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Numbered kicker above each section heading, e.g. "01 — Galeria" */
+.section-kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+
+/* ---- Layout --------------------------------------------------------------- */
+
+.container {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.section {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+/* ---- Buttons -------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.4rem;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ---- Scroll fade-in (subtle) ---------------------------------------------
+   Elements with .reveal fade in when scrolled into view. Without JavaScript
+   (html has no .js class) everything stays fully visible. */
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- Focus ---------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

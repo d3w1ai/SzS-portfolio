@@ -1,0 +1,58 @@
+---
+// Bio section with the award callout inline.
+// Text comes from /site.config.mjs → bio + award.
+import site from "../../site.config.mjs";
+---
+
+<section class="section" id="o-mnie" aria-label="Biografia">
+  <div class="container bio-container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">03 — O mnie</span>
+      <h2>Biografia</h2>
+    </div>
+
+    <div class="bio-body reveal">
+      {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+
+      <aside class="bio-award" aria-label={site.award.label}>
+        <span class="bio-award-label">{site.award.label}</span>
+        <p class="bio-award-text">{site.award.text}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bio-container {
+    max-width: 52rem;
+  }
+
+  .bio-body p {
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .bio-award {
+    margin-top: 2.5rem;
+    padding: 1.6rem 1.8rem;
+    border-left: 2px solid var(--accent);
+    background: var(--bg-raised);
+  }
+
+  .bio-award-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .bio-award-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    line-height: 1.45;
+  }
+</style>

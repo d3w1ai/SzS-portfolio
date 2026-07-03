@@ -1,0 +1,73 @@
+---
+// Hero: name, tagline, showreel facade, contact CTA.
+// Content comes from /site.config.mjs.
+import site from "../../site.config.mjs";
+import YouTubeFacade from "./YouTubeFacade.astro";
+---
+
+<header class="hero" id="start">
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">Aktorka · Wokalistka</p>
+    <h1>{site.name}</h1>
+    <p class="hero-tagline">{site.tagline}</p>
+
+    <div class="hero-reel reveal">
+      <YouTubeFacade videoId={site.showreel.youtubeId} title={site.showreel.title} />
+      <p class="hero-reel-caption">Showreel aktorski</p>
+    </div>
+
+    <div class="hero-cta reveal">
+      <a class="btn" href="#kontakt">{site.heroCtaLabel}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(4rem, 10vh, 7rem);
+    background:
+      radial-gradient(120% 90% at 50% 0%, #1a1a1c 0%, var(--bg) 60%);
+  }
+
+  .hero-inner {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    font-style: italic;
+    color: var(--ink-muted);
+    margin: 1rem 0 0;
+  }
+
+  .hero-reel {
+    max-width: 56rem;
+    margin: clamp(2.5rem, 6vh, 4rem) auto 0;
+  }
+
+  .hero-reel-caption {
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .hero-cta {
+    margin-top: clamp(2rem, 5vh, 3rem);
+  }
+</style>

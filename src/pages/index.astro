@@ -1,0 +1,23 @@
+---
+// Single-page portfolio. Section order:
+// Hero (showreel) → Gallery → Music → Bio → Press → Contact.
+// All content lives in /site.config.mjs.
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Gallery from "../components/Gallery.astro";
+import Music from "../components/Music.astro";
+import Bio from "../components/Bio.astro";
+import Press from "../components/Press.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Base>
+  <Hero />
+  <main>
+    <Gallery />
+    <Music />
+    <Bio />
+    <Press />
+    <Contact />
+  </main>
+</Base>

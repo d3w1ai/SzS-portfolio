@@ -1,0 +1,116 @@
+---
+// Lightweight click-to-load YouTube embed ("facade").
+// Shows only the video thumbnail + play button until clicked, so no
+// YouTube JavaScript loads with the page. On click it swaps itself for
+// the real privacy-friendly (youtube-nocookie.com) iframe and autoplays.
+interface Props {
+  videoId: string;
+  title: string;
+}
+const { videoId, title } = Astro.props;
+const thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+---
+
+<div class="yt-facade" data-video-id={videoId} data-title={title}>
+  <button type="button" class="yt-facade-button" aria-label={`Odtwórz wideo: ${title}`}>
+    <img
+      src={thumbnail}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      width="1280"
+      height="720"
+      onerror="this.remove()"
+    />
+    <span class="yt-facade-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+        <path d="M8 5.14v13.72L19 12 8 5.14z"></path>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<style>
+  .yt-facade {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .yt-facade-button {
+    all: unset;
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .yt-facade-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.75) contrast(1.05);
+    transition: filter 0.35s ease, transform 0.35s ease;
+  }
+
+  .yt-facade-button:hover img,
+  .yt-facade-button:focus-visible img {
+    filter: grayscale(0.6) brightness(0.9);
+    transform: scale(1.02);
+  }
+
+  .yt-facade-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: rgba(12, 12, 13, 0.55);
+    backdrop-filter: blur(4px);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .yt-facade-play svg {
+    margin-left: 4px;
+  }
+
+  .yt-facade-button:hover .yt-facade-play,
+  .yt-facade-button:focus-visible .yt-facade-play {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .yt-facade :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  // One shared handler for every facade on the page.
+  document.querySelectorAll<HTMLElement>(".yt-facade").forEach((facade) => {
+    const button = facade.querySelector("button");
+    button?.addEventListener("click", () => {
+      const id = facade.dataset.videoId;
+      const title = facade.dataset.title ?? "Wideo";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      facade.replaceChildren(iframe);
+    });
+  });
+</script>
