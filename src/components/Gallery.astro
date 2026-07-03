@@ -7,7 +7,7 @@ import site from "../../site.config.mjs";
 <section class="section" id="galeria" aria-label="Galeria zdjęć">
   <div class="container">
     <div class="section-heading reveal">
-      <span class="section-kicker">01 — Galeria</span>
+      <span class="section-kicker">Galeria</span>
       <h2>Zdjęcia</h2>
     </div>
 
@@ -56,6 +56,13 @@ import site from "../../site.config.mjs";
     overflow: hidden;
     background: var(--bg-raised);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.3s ease;
+  }
+
+  .gallery-item:hover,
+  .gallery-item:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
   .gallery-item.portrait {
@@ -106,6 +113,7 @@ import site from "../../site.config.mjs";
     max-height: 86vh;
     object-fit: contain;
     border: 1px solid var(--line);
+    border-radius: var(--radius);
   }
 
   .lightbox-close,

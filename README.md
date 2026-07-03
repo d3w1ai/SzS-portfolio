@@ -58,7 +58,9 @@ After the first deploy, update `site` in `astro.config.mjs` to the assigned URL 
 
 ## Design notes
 
-- Monochrome palette. To add an accent color later, change the single `--accent` variable at the top of `src/styles/global.css` — it propagates to links, buttons, and the award callout.
+- Dark palette with a single gold accent (`--accent` at the top of `src/styles/global.css`). Change that one variable to re-color the contact buttons, section labels, hover states and the award callout everywhere at once.
+- One typeface site-wide (Space Grotesk from Google Fonts, system-font fallback).
+- Gallery, music, and press use rounded "tile" cards with a subtle hover lift.
 - YouTube videos use a click-to-load facade (thumbnail + play button), so no YouTube JavaScript loads until a visitor actually plays a video. Embeds use the privacy-friendly `youtube-nocookie.com` domain.
 - Scroll fade-ins respect the user's `prefers-reduced-motion` setting and degrade gracefully without JavaScript.
 
@@ -71,7 +73,7 @@ Decisions made while building, since the brief left them open:
 3. **Placeholder e-mail `kontakt@example.com`** — deliberately an obviously-fake domain so a placeholder deploy can't misdirect real inquiries to an address nobody owns.
 4. **Placeholder photos are SVG graphics** labelled with the expected aspect ratio, so the grid renders correctly with zero binary assets in the repo; they're meant to be deleted once real JPGs are added.
 5. **Award wording** — the callout reads "Laureatka nagrody Mastercard Rising Star przyznawanej na festiwalu Mastercard OFF CAMERA w Krakowie"; adjust in `site.config.mjs` if the official phrasing differs.
-6. **Headings font** — Cormorant Garamond loaded from Google Fonts (with `font-display: swap` and a Georgia fallback); body text uses the system font stack for speed. Self-host the font later if you want zero third-party requests.
+6. **Typeface** — Space Grotesk (Google Fonts, `font-display: swap`, system fallback) is used for everything — headings and body — for a consistent, modern look. Self-host the font later if you want zero third-party requests.
 7. **Bio placeholder text** is visibly marked `[TEKST ZASTĘPCZY — …]` in Polish so it can't be mistaken for real biography copy on a placeholder deploy.
 8. **No cookie banner** — the site sets no cookies; YouTube embeds are click-to-load and use `youtube-nocookie.com`, which is why no consent UI was added. Revisit if analytics are ever added.
 9. **`site` in `astro.config.mjs`** defaults to `https://szyc-portfolio.vercel.app` so Open Graph URLs are valid absolute links out of the box; change it once the real domain is known.
