@@ -1,26 +1,28 @@
 /* ============================================================================
-   GLOBAL STYLES — dark, cinematic, editorial
+   GLOBAL STYLES — dark, cinematic, modern editorial
    Content lives in /site.config.mjs — you should not need to edit this file
    to update text, photos or videos.
    ========================================================================== */
 
 :root {
-  /* Monochrome palette */
-  --bg: #0c0c0d;
-  --bg-raised: #141416;
-  --ink: #e9e7e2;
+  /* Palette */
+  --bg: #0b0b0c;
+  --bg-raised: #131315;
+  --ink: #ecebe7;
   --ink-muted: #9b9891;
   --ink-faint: #55534e;
-  --line: #2a2a2c;
+  --line: #232326;
 
-  /* Reserved accent color. The whole site is monochrome by design;
-     change this ONE variable to introduce an accent (links, button
-     hover, award callout rule) everywhere at once. */
-  --accent: #e9e7e2;
+  /* Accent color — used for the contact button, kickers, hover states and
+     the award callout. Change this ONE variable to re-color the whole site. */
+  --accent: #d9a13b;
+  /* Text color used on top of solid accent backgrounds (buttons). */
+  --on-accent: #141310;
 
-  --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* One typeface for the whole site (headings + body). */
+  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  --radius: 16px;
   --content-width: 72rem;
   --pad-x: clamp(1.25rem, 5vw, 3rem);
   --section-gap: clamp(5rem, 12vh, 9rem);
@@ -40,8 +42,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-family: var(--font);
+  font-size: 1.0313rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -58,20 +60,20 @@ iframe {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.1;
+  font-family: var(--font);
+  font-weight: 600;
+  line-height: 1.05;
   margin: 0;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-size: clamp(3rem, 9vw, 5.75rem);
 }
 
 h2 {
-  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
 }
 
 p {
@@ -90,16 +92,15 @@ a:hover {
   text-decoration-color: var(--accent);
 }
 
-/* Numbered kicker above each section heading, e.g. "01 — Galeria" */
+/* Small label above each section heading, e.g. "Galeria" */
 .section-kicker {
   display: block;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.35em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
 }
 
 /* ---- Layout --------------------------------------------------------------- */
@@ -114,37 +115,64 @@ a:hover {
   padding-block: calc(var(--section-gap) / 2);
 }
 
-.section + .section {
-  border-top: 1px solid var(--line);
+.section-heading {
+  margin-bottom: clamp(2rem, 5vh, 3.25rem);
 }
 
-.section-heading {
-  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+/* ---- Tiles ----------------------------------------------------------------
+   Shared card look: raised surface, hairline border, rounded corners,
+   gentle lift on hover. */
+
+.tile {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tile:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 
 /* ---- Buttons -------------------------------------------------------------- */
 
 .btn {
   display: inline-block;
-  padding: 0.95rem 2.4rem;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  padding: 0.95rem 2.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .btn:hover,
 .btn:focus-visible {
-  background: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Secondary, outlined variant */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
   border-color: var(--accent);
-  color: var(--bg);
+  color: var(--accent);
+  background: transparent;
 }
 
 /* ---- Scroll fade-in (subtle) ---------------------------------------------
